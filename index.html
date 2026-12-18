@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>وِزان | WIZAN</title>
-<meta name="claude:search" content="وِزان تطبيق عربي لتنظيم المذاكرة لطالبات المرحلة الثانوية: تضيف الطالبة موادها ودروسها واختباراتها ومهامها، وتبني جدول مذاكرة أسبوعيًا وتتابع نسبة إنجازها. واجهة هادئة بألوان بنفسجية ناعمة، باتجاه من اليمين إلى اليسار، مع عدّ تنازلي للاختبارات وعبارات تحفيزية وتمرين تنفس. يشبه مخطط الدراسة أو منظم الواجبات وقائمة المهام.">
+<meta name="claude:search" content="وِزان تطبيق عربي لتنظيم المذاكرة لطالبات المرحلة الثانوية: تضيف الطالبة موادها ودروسها واختباراتها ومهامها، وتبني جدول مذاكرة أسبوعيًا وتتابع نسبة إنجازها. واجهة هادئة بألوان بنفسجية ناعمة، باتجاه من اليمين إلى اليسار، مع عدّ تنازلي للاختبارات، وعبارات تحفيزية لكل منها ملصق تشجيعي متحرك، وشعلة للأيام المتتالية، ووضع ليلي ونهاري، وتمرين تنفس. يشبه مخطط الدراسة أو منظم الواجبات وقائمة المهام.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
@@ -116,7 +116,8 @@ main{padding:clamp(16px,3vw,36px);max-width:1180px;width:100%;margin:0 auto}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
 .card h2{font-size:19px;display:flex;align-items:center;gap:10px}
 .card h2 svg{color:var(--pri)}
-.ch{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.ch{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.ch h2{white-space:nowrap}
 .ch a{font-size:14px;color:var(--pri);font-weight:600;text-decoration:none}
 .grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
 .stack{display:grid;gap:14px}
@@ -262,6 +263,44 @@ main{padding:clamp(16px,3vw,36px);max-width:1180px;width:100%;margin:0 auto}
 .quote{background:var(--band);color:#fff;border-radius:26px;padding:clamp(26px,5vw,52px);position:relative;overflow:hidden;min-height:240px;display:flex;flex-direction:column;justify-content:center;gap:20px}
 .quote::before{content:"”";position:absolute;font-family:Georgia,serif;font-size:260px;line-height:1;opacity:.12;inset-inline-start:20px;top:-30px}
 .quote>*{position:relative}.quote::before,.hero::before,.hero::after,.auth .art::before,.auth .art::after{pointer-events:none}
+.quote{display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:24px}
+.qx{display:flex;flex-direction:column;gap:20px;align-items:flex-start}
+.rx{margin:0;width:clamp(150px,22vw,230px);aspect-ratio:1;display:grid;place-items:center;filter:drop-shadow(0 12px 22px #0005);transition:opacity .22s,transform .22s}
+.rx img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;animation:bob 3.4s ease-in-out infinite}
+.rx img.fr{border-radius:26px;background:#fff}
+#qt,.hero q{white-space:pre-line}
+#qt{transition:opacity .22s,transform .22s}
+.quote.out #qt{opacity:0;transform:translateY(10px)}.quote.out .rx{opacity:0;transform:scale(.7) rotate(-10deg)}
+.quote.in .rx{animation:pop .55s cubic-bezier(.3,1.6,.5,1)}.quote.in #qt{animation:rise .4s ease-out}
+@keyframes pop{from{transform:scale(.55) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes rise{from{transform:translateY(10px);opacity:0}}
+@keyframes bob{50%{transform:translateY(-8px) rotate(2deg)}}
+@media(max-width:600px){.quote{grid-template-columns:minmax(0,1fr)}.rx{order:-1;justify-self:center;width:160px}}
+.rxs{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:10px}
+.rxs button{aspect-ratio:1;overflow:hidden;min-height:0;border:2px solid var(--line);border-radius:18px;background:var(--soft);padding:8px;display:grid;place-items:center;transition:transform .15s,border-color .15s}
+.rxs button:hover{transform:translateY(-3px) rotate(-3deg);border-color:var(--pri)}
+.rxs button[aria-pressed=true]{border-color:var(--pri);background:color-mix(in srgb,var(--pri) 16%,var(--card))}
+.rxs img{width:100%;height:100%;object-fit:contain;display:block}.rxs img.fr{border-radius:10px}
+.rxs .addrx{aspect-ratio:1;border:2px dashed var(--pri);border-radius:18px;background:transparent;color:var(--pri);display:grid;place-content:center;justify-items:center;gap:2px;font-weight:600;font-size:14px}
+.rxs .addrx svg{width:26px;height:26px}
+.rxs button.mine{border-style:solid;border-color:color-mix(in srgb,var(--acc) 50%,var(--line))}
+.addplus{width:44px;padding:0}.addplus svg{width:22px;height:22px}
+svg.up{transform:rotate(180deg)}
+.thb{border:0;background:transparent;padding:0;flex:none;cursor:pointer}
+.notes{display:grid;gap:12px}.nt{border:1px solid var(--line);border-radius:16px;padding:12px}.nt .mynote{margin:0 0 6px}
+.nt .pill{display:inline-flex;align-items:center;gap:4px}.nt .pill svg{width:15px;height:15px}
+.myh{font-size:16px;margin:20px 0 6px}
+.mylist .th{width:52px;height:52px;object-fit:contain;border-radius:12px;background:var(--soft);padding:4px;flex:none}
+.tips{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+input[type=file]{padding:10px;cursor:pointer}
+.sk{display:flex;align-items:center;gap:8px}
+.flm{width:40px;height:48px;flex:none;overflow:visible}.flm.sm{width:16px;height:19px;vertical-align:-3px}
+.flm:not(.on){filter:grayscale(1);opacity:.4}
+.flm.on{filter:drop-shadow(0 0 6px #ff8a3c88)}
+.flm.on .o,.flm.on .n{transform-box:fill-box;transform-origin:50% 100%}
+.flm.on .o{animation:fl 1.1s ease-in-out infinite alternate}.flm.on .n{animation:fl2 .8s ease-in-out infinite alternate}
+@keyframes fl{to{transform:scale(1.06,.94) skewX(-4deg)}}@keyframes fl2{to{transform:scale(.88,1.1)}}
+.stk.on b{color:var(--acc)}
 .quote p{font-family:var(--hf);font-weight:500;font-size:clamp(24px,3.6vw,36px);line-height:1.4;margin:0;max-width:30ch;position:relative}
 .quote .btn{background:#ffffff1f;color:#fff;align-self:flex-start}
 .breath{display:grid;justify-items:center;gap:16px;text-align:center;padding:10px 0}
@@ -361,24 +400,34 @@ heart:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 
 star:'<path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/>',
 layers:'<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',
 wind:'<path d="M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h7"/>',
+moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
 pen:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>'
 };
 const ic=(n,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${IC[n]||''}</svg>`;
 const LOGO=(st='currentColor')=>`<svg viewBox="0 0 48 48" fill="none" stroke="${st}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 8v32M15 40h18M8 14h32"/><circle cx="24" cy="8" r="2.5" fill="${st}"/><path d="M8 14 3 26h10zM40 14l-5 12h10z" fill="#ff7b69" stroke="#ff7b69"/></svg>`;
+const FLAME=(on,c='')=>`<svg class="flm${on?' on':''} ${c}" viewBox="0 0 40 48" aria-hidden="true"><defs><linearGradient id="fg1" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff5a3c"/><stop offset="1" stop-color="#ffb347"/></linearGradient></defs><path class="o" d="M20 2c3 9 15 14 15 28a15 15 0 0 1-30 0c0-8 5-12 8-16 1 5 4 8 7 8-3-8-2-14 0-20z" fill="url(#fg1)"/><path class="n" d="M20 22c2 5 8 7 8 14a8 8 0 0 1-16 0c0-4 3-6 4-8 1 3 3 4 4 4-1-4-1-7 0-10z" fill="#ffe08a"/></svg>`;
 const BRAND=(st)=>`<div class="brand">${LOGO(st)}<div><b>وِزان</b><small>WIZAN</small></div></div>`;
 
 /* ============ content ============ */
-const QUOTES=['خطوة صغيرة كل يوم تصنع فرقًا كبيرًا في نهاية الفصل.','لستِ مضطرة لإنجاز كل شيء اليوم، يكفي أن تبدئي.','تنظيم وقتك هو أجمل هدية تقدّمينها لنفسك قبل الاختبارات.','درس واحد تفهمينه جيدًا أفضل من عشرة تمرّين عليها مسرعة.','الراحة جزء من الخطة، وليست تقصيرًا.','كل مهمة تنجزينها تخفّف عنكِ حِمل الغد.','تقدّمك يُقاس بخطواتك أنتِ، لا بخطوات غيرك.','ابدئي بالأسهل لتكسبي الثقة، ثم انتقلي للأصعب.','عقلك يحتاج إلى النوم ليحفظ ما ذاكرتِه، فلا تبخلي عليه.','المذاكرة المنتظمة تجعل أسبوع الاختبارات أهدأ بكثير.','لا بأس بيوم أقل إنتاجية، المهم ألا تتوقفي.','أنتِ أقدر مما تظنين، وما بدأتِه ستكملينه.','قسّمي المهمة الكبيرة إلى أجزاء صغيرة، وستجدينها أسهل.','كوب ماء، نفس عميق، ثم نكمل بهدوء.','التراكم يبدأ بتأجيل صغير، والإنجاز يبدأ بخطوة صغيرة.','ركّزي على ما تستطيعين فعله الآن، واتركي القلق جانبًا.','كل صفحة تقرئينها اليوم تقرّبك من هدفك.','ثقي بخطتك، وعدّليها متى احتجتِ دون أن تلومي نفسك.','النجاح ليس سباقًا، بل طريق تمشينه بخطاكِ أنتِ.','ربع ساعة من التركيز الحقيقي أنفع من ساعة مشتتة.','افخري بكل إنجاز مهما كان صغيرًا.','وقت الاستراحة يعيد لعقلك نشاطه، استمتعي به.','اكتبي ما يشغلك على ورقة، وعودي لدرسك بذهن أصفى.','هدوؤك قبل الاختبار نصف الطريق إلى النجاح.','يوم منظَّم يعني مساءً أكثر راحة.','لا تقارني بدايتك بنهاية غيرك.','ما تزرعينه اليوم من جهد، تحصدينه غدًا ثقة.','استعيني بالله، وابذلي جهدك، واتركي الباقي.','المهم أن تفهمي، لا أن تنتهي بسرعة.','أنتِ تبنين عادة جميلة، استمري.'];
+const QUOTES=[["لا تليق بك الطرق السهلة وأنت خُلقت للأماكن العالية.", "crown"], ["امضِ، فما خُلق الطموح في قلبك عبثًا.", "shoot-star"], ["لا تنتظر أن تُمهد لك الحياة الطريق، امضِ واصنع طريقك.", "swirl-star"], ["من أراد بلوغ القمم، لا يخشى وعورة الدروب.", "pink-one"], ["ستبلغ ما تمنيت ما دمت تسعى وتُحسن الظن بالله.", "sun"], ["لا سقف لطموحٍ صاحبه يؤمن أن الله لا يضيع سعيه.", "tried-medal"], ["كن أكبر من أعذارك، وأقوى من عثراتك.", "try-star"], ["المعالي لا تُهدى، بل تُنتزع بالصبر والاجتهاد.", "trophy"], ["لا تلتفت لطول الطريق، ما دمت تعرف وجهتك.", "shoot-star"], ["وللأحلام العظيمة ضريبة اسمها الصبر.", "best-medal"], ["على قدرِ أهلِ العزمِ تأتي العزائمُ\nوتأتي على قدرِ الكرامِ المكارمُ\nوتعظُمُ في عينِ الصغيرِ صغارُها\nوتصغُرُ في عينِ العظيمِ العظائمُ", "clever-star"], ["لا تنشد المجد في دروب الراحة، فالمعالي لا يبلغها إلا من صابر وعانى.", "swirl-star"], ["ومن رام العلا، هانت عليه مشقة الطريق.", "pink-one"], ["إن كان في القلب حلم، فليس للعجز فيه مقام.", "clever-star"], ["ازرع من العزم ما تحصد به المجد، وامضِ فما خُلق الطموح ليبقى أمنية.", "sun"], ["ما بين الحلم وتحقيقه، صبرٌ لا يعرف الانطفاء.", "calm-flame"], ["وليس المجد إلا غايةً يسعى إليها من عظم طموحه.", "crown"]];
+const FRAMED=['sun'];
+const RX=[...new Set(QUOTES.map(q=>q[1]))];
+const okImg=v=>typeof v==='string'&&v.length<400000&&/^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+\/=]+$/.test(v);
+const myRx=()=>S.customs.filter(c=>okImg(c.img)&&c.text).sort((a,b)=>a.created-b.created);
+const POOL=()=>[...QUOTES.map(([t,r])=>({t,r,src:rxSrc(r),fr:FRAMED.includes(r)})),...myRx().map(c=>({t:c.text,r:c.id,src:c.img,fr:false,mine:1}))];
+const STK=()=>[...RX.map(r=>({r,src:rxSrc(r),fr:FRAMED.includes(r)})),...myRx().map(c=>({r:c.id,src:c.img,fr:false,mine:1}))];
+const rxSrc=r=>'r/'+r+'.webp';
 const PRAISE=['أحسنتِ! خطوة أخرى أُنجزت.','رائع، أنتِ تتقدّمين بثبات.','ممتاز! خفّفتِ عن نفسك حِمل الغد.','عمل جميل، كافئي نفسك باستراحة قصيرة.','إنجاز يستحق الفخر، استمري بهدوء.','خطوة إلى الأمام، وهذا ما يهم.','خطتك تمشي كما يجب، أحسنتِ.','أنتِ قدّها، واصلي بنفس الروح.','جميل! كل إنجاز صغير يصنع فرقًا.'];
-const TIPS=['نامي من ٧ إلى ٨ ساعات، فالنوم يثبّت المعلومات.','ذاكري على فترات من ٢٥ إلى ٤٥ دقيقة تتخللها استراحة قصيرة.','ابدئي يومك بأهم مهمة وأنتِ في كامل نشاطك.','أبعدي الجوال أثناء المذاكرة، وضعيه بعيدًا عن متناول يدك.','اشربي الماء وتناولي وجبات خفيفة صحية.','راجعي ما ذاكرتِه قبل النوم بدقائق.','إذا شعرتِ بالضغط، جرّبي تمرين التنفس في هذه الصفحة.','تحدّثي مع شخص تثقين به إن ثقُل عليكِ الأمر.'];
 const GRADES=[['','اختاري الصف'],['أول ثانوي','الصف الأول الثانوي'],['ثاني ثانوي','الصف الثاني الثانوي'],['ثالث ثانوي','الصف الثالث الثانوي']];
 const PRI={high:['عالية','p3'],mid:['متوسطة','p2'],low:['منخفضة','p1']};
 const TYPES=['واجب','درس','مراجعة','مشروع','بحث','مهمة أخرى'];
-const dayQuote=()=>{const d=new Date();const n=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);return QUOTES[n%QUOTES.length]};
+const dayIdx=()=>{const d=new Date();const n=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);return n%QUOTES.length};
+const dayQuote=()=>QUOTES[dayIdx()][0];
 
 /* ============ state & storage ============ */
-const emptyS=()=>({profile:null,subjects:[],exams:[],tasks:[],sessions:[],logs:[]});
-const KEY={subject:'subjects',exam:'exams',task:'tasks',session:'sessions',log:'logs'};
+const emptyS=()=>({profile:null,subjects:[],exams:[],tasks:[],sessions:[],logs:[],customs:[],notes:[]});
+const KEY={subject:'subjects',exam:'exams',task:'tasks',session:'sessions',log:'logs',rx:'customs',note:'notes'};
 let S=emptyS(),backend=null,route='home',appOn=false,cloudAvail=null,deferRender=false;
 const ui={open:new Set(),tf:'pending',week:null,quote:null};
 
@@ -403,7 +452,7 @@ function cloudBackend(db,id){
     wipe(){allItems().forEach(it=>this.del(it.id))},
     stop(){try{unsub&&unsub()}catch{}}};
 }
-const allItems=()=>[...(S.profile?[S.profile]:[]),...S.subjects,...S.exams,...S.tasks,...S.sessions,...S.logs];
+const allItems=()=>[...(S.profile?[S.profile]:[]),...S.subjects,...S.exams,...S.tasks,...S.sessions,...S.logs,...S.customs,...S.notes];
 
 /* ============ boot ============ */
 async function boot(){
@@ -483,9 +532,11 @@ function logout(){if(backend)backend.stop();LS.del('wizan:current');backend=null
 const NAV=[['home','الرئيسية','home'],['subjects','المواد','book'],['exams','الاختبارات','exam'],['tasks','المهام','check'],['plan','جدول المذاكرة','cal'],['progress','الإنجاز','chart'],['motivation','التحفيز','spark'],['account','حسابي','user']];
 function showApp(home){
   $('#screen').hidden=true;$('#screen').innerHTML='';$('#app').hidden=false;appOn=true;
-  $('#side').innerHTML=BRAND()+NAV.map(([r,l,i])=>`<a class="nv" href="#${r}" data-nav="${r}">${ic(i)}${l}</a>`).join('')+`<div class="sp"></div><p style="font-size:13px;color:var(--mut);padding:0 12px;margin:0">نظّمي دراستك، وخفّفي ضغطك.</p>`;
-  $('#top').innerHTML=BRAND()+`<a class="ib" href="#account" aria-label="حسابي">${ic('user')}</a>`;
+  $('#side').innerHTML=BRAND()+NAV.map(([r,l,i])=>`<a class="nv" href="#${r}" data-nav="${r}">${ic(i)}${l}</a>`).join('')+`<div class="sp"></div><button class="nv" data-act="themeSide" style="border:0;background:transparent;width:100%;font:inherit;cursor:pointer">${ic('moon')}<span>الوضع الليلي / النهاري</span></button><p style="font-size:13px;color:var(--mut);padding:0 12px;margin:0">نظّمي دراستك، وخفّفي ضغطك.</p>`;
+  $('#top').innerHTML=BRAND()+`<div style="display:flex;gap:4px"><button class="ib" data-act="theme" aria-label="تبديل الوضع"></button><a class="ib" href="#account" aria-label="حسابي">${ic('user')}</a></div>`;
   $('#tabbar').innerHTML=NAV.slice(0,4).map(([r,l,i])=>`<a href="#${r}" data-nav="${r}">${ic(i)}<span>${l}</span></a>`).join('')+`<button type="button" data-act="more" data-nav="more">${ic('more')}<span>المزيد</span></button>`;
+  if(S.profile&&['auto','light','dark'].includes(S.profile.theme)&&S.profile.theme!==myTheme){myTheme=S.profile.theme;LS.set('wizan:theme',myTheme)}applyTheme();
+  if(S.profile&&S.profile.note&&!S.notes.length){put({id:uid('nt_'),k:'note',text:S.profile.note,taskId:'',created:Date.now()});const pp=clone(S.profile);delete pp.note;put(pp)}
   if(home){route='home';if(location.hash!=='#home')location.hash='home'}else route=(location.hash||'#home').slice(1);render();scrollTo(0,0);
 }
 function render(){
@@ -555,7 +606,7 @@ home(){
   const first=!S.subjects.length||!S.exams.length||!S.tasks.length;
   return `<section class="hero"><div><div class="dt">${esc(fmtLong(td))} · ${esc(fmtHijri(new Date()))}</div><h1>${greet()} يا ${esc(p.name||'')}</h1><q>${esc(dayQuote())}</q>
   <div class="qa"><button class="btn acc" data-act="addTask">${ic('plus')}مهمة</button><button class="btn" data-act="addExam">${ic('plus')}اختبار</button><button class="btn" data-act="addSubject">${ic('plus')}مادة</button></div></div>${ring(T.p,'نسبة الإنجاز')}</section>
-  <div class="stats"><div class="stat"><b>${todayTasks.length}</b><span>مهام اليوم المتبقية</span></div><div class="stat"><b>${doneToday}</b><span>إنجازات اليوم</span></div><div class="stat"><b>${ex.length}</b><span>اختبارات قادمة</span></div><div class="stat"><b>${streak()}</b><span>أيام متتالية من الإنجاز</span></div></div>
+  <div class="stats"><div class="stat"><b>${todayTasks.length}</b><span>مهام اليوم المتبقية</span></div><div class="stat"><b>${doneToday}</b><span>إنجازات اليوم</span></div><div class="stat"><b>${ex.length}</b><span>اختبارات قادمة</span></div>${(()=>{const k=streak();return `<div class="stat stk${k?' on':''}"><div class="sk">${FLAME(k>0)}<b>${k}</b></div><span>${k?'أيام متتالية من الإنجاز':'أنجزي مهمة اليوم لتشتعل الشعلة'}</span></div>`})()}</div>
   <div class="grid">
   ${first?`<div class="card"><div class="ch"><h2>${ic('star')}ابدئي في ثلاث خطوات</h2></div><div class="steps"><a href="#subjects" class="${S.subjects.length?'dn':''}"><i>${S.subjects.length?ic('tick'):'١'}</i>أضيفي موادك الدراسية ودروسها</a><a href="#exams" class="${S.exams.length?'dn':''}"><i>${S.exams.length?ic('tick'):'٢'}</i>سجّلي مواعيد اختباراتك</a><a href="#tasks" class="${S.tasks.length?'dn':''}"><i>${S.tasks.length?ic('tick'):'٣'}</i>أضيفي واجباتك ومهامك</a></div></div>`:''}
   <div class="card"><div class="ch"><h2>${ic('bell')}تنبيهات</h2></div><div class="stack">${alerts.length?alerts.map(([c,t,r])=>`<a class="alert ${c}" href="#${r}" style="text-decoration:none">${ic(c==='late'?'clock':'bell')}<span>${t}</span></a>`).join(''):`<div class="alert ok">${ic('tick')}<span>لا توجد مهام أو اختبارات قريبة تحتاج انتباهك الآن.</span></div>`}</div></div>
@@ -618,25 +669,30 @@ progress(){
   const logs=S.logs.slice().sort((a,b)=>b.t-a.t).slice(0,40);let last='';
   return `<div class="ph"><div><h1>متابعة الإنجاز</h1><p>تقدّمك في المهام والدروس وجلسات المذاكرة، خطوة بخطوة.</p></div></div>
   <div class="grid" style="margin-bottom:18px"><div class="card big">${ring(T.p,'الإنجاز الكلي')}<div><h2 style="font-size:24px;margin-bottom:8px">${T.all?(T.p>=75?'أداء رائع، أنتِ قريبة من الهدف':T.p>=40?'تقدّم جميل، استمري بهدوء':'كل خطوة تُحسب، ابدئي بمهمة صغيرة'):'أضيفي مهامك ودروسك لتظهر نسبة إنجازك'}</h2><p class="meta" style="margin:0">أنجزتِ ${T.done} من أصل ${T.all} (مهام ودروس وجلسات)</p></div></div>
-  <div class="card"><div class="ch"><h2>${ic('chart')}آخر ٧ أيام</h2><span class="pill">${ic('flame')} ${st} أيام متتالية</span></div><div class="cols">${d7.map((d,i)=>`<div class="${d===td?'t':''}"><em>${cnt[i]}</em><i style="height:${Math.round(cnt[i]/mx*100)}%"></i>${WD[parseD(d).getDay()].replace('ال','')}</div>`).join('')}</div></div></div>
+  <div class="card"><div class="ch"><h2>${ic('chart')}آخر ٧ أيام</h2><span class="pill stp">${FLAME(st>0,'sm')} ${st} أيام متتالية</span></div><div class="cols">${d7.map((d,i)=>`<div class="${d===td?'t':''}"><em>${cnt[i]}</em><i style="height:${Math.round(cnt[i]/mx*100)}%"></i>${WD[parseD(d).getDay()].replace('ال','')}</div>`).join('')}</div></div></div>
   <div class="stats"><div class="stat"><b>${T.tD}</b><span>مهام مكتملة</span></div><div class="stat"><b>${T.tT-T.tD}</b><span>مهام متبقية</span></div><div class="stat"><b>${T.lD}</b><span>دروس منجزة</span></div><div class="stat"><b>${T.lT-T.lD}</b><span>دروس متبقية</span></div><div class="stat"><b>${T.sD}</b><span>جلسات منجزة</span></div></div>
   <div class="grid"><div class="card"><div class="ch"><h2>${ic('book')}التقدّم في المواد</h2></div>${subjs.length?`<div class="sb">${subjs.map(s=>{const x=subjStat(s),tt=S.tasks.filter(t=>t.subjectId===s.id),td2=tt.filter(t=>t.done).length;return `<div style="--c:${col(s.color)}"><div class="l"><b>${esc(s.name)}</b><span>${x.d}/${x.t} دروس · ${td2}/${tt.length} مهام · ${x.p}%</span></div><div class="bar"><i style="width:${x.p}%"></i></div></div>`}).join('')}</div>`:empty('book','لا مواد بعد','أضيفي موادك ودروسها لمتابعة تقدّمك في كل مادة.','addSubject','إضافة مادة')}</div>
   <div class="card"><div class="ch"><h2>${ic('star')}أوسمة الإنجاز</h2></div><div class="badges">${B.map(([n,d,ok,i])=>`<div class="bdg${ok?' ok':''}"><div class="m">${ic(i)}</div><b>${n}</b><span>${d}</span></div>`).join('')}</div></div>
   <div class="card"><div class="ch"><h2>${ic('tick')}سجل الإنجازات</h2></div>${logs.length?`<ul class="log">${logs.map(l=>{const h=l.d!==last?`<h4>${esc(l.d===td?'اليوم':fmtLong(l.d))}</h4>`:'';last=l.d;return h+`<li>${ic('tick')}<span>${esc(l.text)}</span><time>${esc(fmt(new Date(l.t),{hour:'numeric',minute:'2-digit'}))}</time></li>`}).join('')}</ul>`:`<div class="empty"><div class="ill">${ic('tick')}</div><h3>السجل فارغ</h3><p>كل مهمة أو درس أو جلسة تُنجزينها ستُسجَّل هنا.</p></div>`}</div></div>`;
 },
 motivation(){
-  const q=ui.quote||dayQuote(),p=S.profile||{};
-  return `<div class="ph"><div><h1>مساحة التحفيز</h1><p>كلمات لطيفة، وتمرين تنفس، ونصائح تخفّف ضغط الاختبارات.</p></div></div>
-  <div class="grid"><div class="quote" style="grid-column:1/-1"><p id="qt">${esc(q)}</p><button class="btn" data-act="newQuote">${ic('spark')}عبارة أخرى</button></div>
+  const P=POOL(),qi=Math.min(ui.quote??dayIdx(),P.length-1),it=P[qi],q=it.t,qr=it.r,p=S.profile||{},mine=myRx();
+  return `<div class="ph"><div><h1>مساحة التحفيز</h1><p>كلمات لطيفة، وملصقات تشجيع، وتمرين تنفس، ورسائل تكتبينها لنفسك.</p></div></div>
+  <div class="grid"><div class="quote" id="qbox" style="grid-column:1/-1"><div class="qx"><p id="qt" aria-live="polite">${esc(q)}</p><button class="btn" data-act="newQuote">${ic('spark')}عبارة أخرى</button></div><figure class="rx"><img id="rx" src="${esc(it.src)}" alt="" class="${it.fr?'fr':''}" width="220" height="220"></figure></div>
+  <div class="card" style="grid-column:1/-1"><div class="ch"><h2>${ic('star')}ملصقات التشجيع</h2><div style="display:flex;gap:8px;flex:none"><button class="btn sm" data-act="rxOpen" aria-expanded="${!!ui.rxOpen}">${ic('chevD').replace('class="i ','class="i '+(ui.rxOpen?'up ':''))}${ui.rxOpen?'إخفاء الملصقات':'عرض الملصقات'}</button><button class="btn pri sm addplus" data-act="addRx" aria-label="إضافة ملصق وعبارة">${ic('plus')}</button></div></div>
+  ${ui.rxOpen?`<p class="meta" style="margin:-4px 0 12px">اختاري ملصقًا لتظهر لكِ عبارة تناسبه.</p><div class="rxs">${STK().map(x=>`<button data-act="pickRx" data-r="${esc(x.r)}" aria-pressed="${x.r===qr}" aria-label="${x.mine?'ملصقي':'ملصق تشجيعي'}"${x.mine?' class="mine"':''}><img src="${esc(x.src)}" alt="" loading="lazy" class="${x.fr?'fr':''}"></button>`).join('')}</div>
+  ${mine.length?`<h3 class="myh">ملصقاتي وعباراتي</h3><div class="mylist">${mine.map(c=>`<div class="row"><button class="thb" data-act="pickRx" data-r="${esc(c.id)}" aria-label="عرض الملصق"><img class="th" src="${esc(c.img)}" alt=""></button><div class="bd tt" style="font-weight:500">${esc(c.text)}</div><div class="ra"><button class="ib" data-act="editRx" data-id="${esc(c.id)}" aria-label="تعديل">${ic('edit')}</button><button class="ib dl" data-act="delRx" data-id="${esc(c.id)}" aria-label="حذف">${ic('trash')}</button></div></div>`).join('')}</div>`:`<p class="meta" style="margin-top:14px">أضيفي ملصقك الخاص وعبارتك من زر (+).</p>`}`:`<p class="meta" style="margin:0">${STK().length} ملصقًا${mine.length?`، منها ${mine.length} من إضافتك`:''}. اضغطي «عرض الملصقات» لاختيار أحدها أو تعديل ملصقاتك.</p>`}</div>
   <div class="card"><div class="ch"><h2>${ic('wind')}تنفّسي بهدوء</h2></div><div class="breath"><div class="orb" id="orb">جاهزة؟</div><p class="meta" id="bt" style="justify-content:center">دقيقة واحدة من التنفس العميق تهدّئ التوتر قبل المذاكرة أو الاختبار.</p><button class="btn pri" data-act="breath" id="bbtn">ابدئي التمرين</button></div></div>
-  <div class="card"><div class="ch"><h2>${ic('pen')}رسالتي لنفسي</h2></div>${p.note?`<p class="mynote">${esc(p.note)}</p>`:`<p class="meta">اكتبي لنفسك كلمة تشجيع أو هدفًا تعودين إليه حين تشعرين بالتعب.</p>`}<button class="btn" data-act="note">${ic(p.note?'edit':'plus')}${p.note?'تعديل الرسالة':'اكتبي رسالتك'}</button></div>
-  <div class="card"><div class="ch"><h2>${ic('heart')}لتخفيف ضغط الاختبارات</h2></div><ul class="tips">${TIPS.map(t=>`<li>${ic('heart')}<span>${t}</span></li>`).join('')}</ul></div></div>`;
+  <div class="card"><div class="ch"><h2>${ic('pen')}رسالتي لنفسي</h2><button class="btn pri sm addplus" data-act="addNote" aria-label="إضافة رسالة">${ic('plus')}</button></div>
+  ${S.notes.length?`<div class="notes">${S.notes.slice().sort((a,b)=>b.created-a.created).map(n=>{const t=S.tasks.find(x=>x.id===n.taskId);return `<div class="nt"><p class="mynote">${esc(n.text)}</p><div class="meta">${t?`<span class="pill ${t.done?'p1':''}">${ic(t.done?'tick':'check')}للمهمة: ${esc(t.title)}${t.done?' · أُنجزت':''}</span>`:`<span class="pill">${n.taskId?'المهمة المرتبطة حُذفت':'رسالة عامة'}</span>`}<span style="flex:1"></span><button class="ib" data-act="editNote" data-id="${esc(n.id)}" aria-label="تعديل الرسالة">${ic('edit')}</button><button class="ib dl" data-act="delNote" data-id="${esc(n.id)}" aria-label="حذف الرسالة">${ic('trash')}</button></div></div>`}).join('')}</div>`
+  :`<p class="meta">اكتبي لنفسك كلمة تشجيع لمهمة معيّنة، لتتذكّري لماذا بدأتِ حين تشعرين بالتعب.</p><button class="btn" data-act="addNote">${ic('plus')}اكتبي رسالتك</button>`}</div></div>`;
 },
 account(){
   const p=S.profile||{},cl=backend&&backend.mode==='cloud';
   return `<div class="ph"><div><h1>حسابي</h1><p>بياناتك الشخصية وإعدادات الحفظ.</p></div></div>
   <div class="grid"><div class="card"><div class="ch"><h2>${ic('user')}الملف الشخصي</h2><button class="btn sm" data-act="editProfile">${ic('edit')}تعديل</button></div>
   <div class="sb"><div class="l"><span>الاسم</span><b>${esc(p.name)}</b></div><div class="l"><span>الصف</span><b>${esc(p.grade||'—')}</b></div><div class="l"><span>وقت المذاكرة اليومي</span><b>${pl(+p.daily||90,MINS)}</b></div><div class="l"><span>بداية المذاكرة المعتادة</span><b>${esc(fmtTime(p.start||'16:00'))}</b></div>${!cl?`<div class="l"><span>اسم المستخدم</span><b dir="auto">${esc(backend.user)}</b></div>`:''}</div></div>
+  <div class="card"><div class="ch"><h2>${ic('moon')}المظهر</h2></div><p class="meta" style="margin:0 0 12px">اختاري الوضع المريح لعينيك.</p><div class="filters" style="margin:0">${[['light','نهاري'],['dark','ليلي'],['auto','حسب الجهاز']].map(([v,l])=>`<button class="${myTheme===v?'on':''}" data-act="setTheme" data-v="${v}">${l}</button>`).join('')}</div></div>
   <div class="card"><div class="ch"><h2>${ic(cl?'cloud':'lock')}الحفظ والخصوصية</h2></div>
   ${cl?`<div class="note">${ic('cloud')}<div>بياناتك محفوظة في حسابك على Claude، وتظهر لكِ وحدك على أي جهاز تسجّلين الدخول منه. لا يمكن لأي مستخدمة أخرى رؤيتها.</div></div>`
   :`<div class="note">${ic('lock')}<div>بياناتك محفوظة على هذا الجهاز داخل حسابك المحمي بكلمة مرور، وتبقى بعد إغلاق التطبيق. لا تظهر لأي حساب آخر.</div></div>${cloudAvail?`<button class="btn pri" style="margin-top:12px" data-act="toCloud">${ic('cloud')}الانتقال إلى الحفظ السحابي (نقل بياناتي)</button>`:''}`}
@@ -651,6 +707,7 @@ function fld(f){const id='f_'+f.n,v=f.v??'';
   if(f.t==='checkbox')return `<label class="f h" style="display:flex;gap:10px;align-items:center;min-height:44px"><input type="checkbox" name="${f.n}" value="1"${v?' checked':''} style="width:22px;height:22px;accent-color:var(--pri)">${f.l}</label>`;
   let inp;
   if(f.t==='textarea')inp=`<textarea id="${id}" name="${f.n}" maxlength="600">${esc(v)}</textarea>`;
+  else if(f.t==='file')inp=`<input id="${id}" name="${f.n}" type="file" accept="image/png,image/jpeg,image/webp,image/gif">`;
   else if(f.t==='select')inp=`<select id="${id}" name="${f.n}">${f.o.map(([a,b])=>`<option value="${esc(a)}"${String(a)===String(v)?' selected':''}>${esc(b)}</option>`).join('')}</select>`;
   else inp=`<input id="${id}" name="${f.n}" type="${f.t||'text'}" value="${esc(v)}"${f.min!=null?` min="${f.min}"`:''}${f.max!=null?` max="${f.max}"`:''}${f.t==='number'?' inputmode="numeric"':''}${f.t&&f.t!=='text'&&f.t!=='password'?'':' maxlength="120"'} autocomplete="${f.ac||'off'}"${f.ph?` placeholder="${f.ph}"`:''}>`;
   return `<div class="f${f.h?' h':''}"><label for="${id}">${f.l}${f.req?' <b>*</b>':''}</label>${inp}${f.hint?`<small>${f.hint}</small>`:''}</div>`;
@@ -665,10 +722,13 @@ function form(o){
   <div class="fa"><button class="btn pri" type="submit">${ic('tick')}${o.submit||'حفظ'}</button>${o.remove?`<button type="button" class="btn dan" data-del>${ic('trash')}حذف</button>`:''}<button type="button" class="btn gh" data-x>إلغاء</button></div></form>`);
   const fm=$('#fm'),er=fm.querySelector('.ferr');
   fm.onsubmit=e=>{e.preventDefault();const fd=new FormData(fm),v={};
-    for(const f of o.fields)v[f.n]=f.t==='days'?fd.getAll(f.n):f.t==='checkbox'?fd.has(f.n):String(fd.get(f.n)??'').trim();
+    for(const f of o.fields){const x=fd.get(f.n);v[f.n]=f.t==='days'?fd.getAll(f.n):f.t==='checkbox'?fd.has(f.n):f.t==='file'?(x&&x.size?x:null):String(x??'').trim()}
     const miss=o.fields.find(f=>f.req&&!v[f.n]);if(miss){er.textContent='يرجى تعبئة حقل: '+miss.l;fm.querySelector(`[name="${miss.n}"]`)?.focus();return}
     const bad=o.check&&o.check(v);if(bad){er.textContent=bad;return}
-    o.save(v);closeModal();render()};
+    const res=o.save(v);
+    if(res&&typeof res.then==='function'){const sb=fm.querySelector('[type=submit]');sb.disabled=true;er.textContent='جارٍ الحفظ…';
+      res.then(r=>{if(typeof r==='string'){er.textContent=r;sb.disabled=false}else{closeModal();render()}},()=>{er.textContent='تعذّر الحفظ، حاولي مرة أخرى';sb.disabled=false})}
+    else{closeModal();render()}};
   const d=fm.querySelector('[data-del]');if(d)d.onclick=async()=>{if(await ask(o.removeMsg)){o.remove();closeModal();render()}};
   if(matchMedia('(pointer:fine)').matches)setTimeout(()=>fm.querySelector('input:not([type=radio]):not([type=checkbox]),textarea')?.focus(),40);
 }
@@ -707,6 +767,28 @@ function sesForm(s,date){const p=S.profile||{};const sameDay=S.sessions.filter(x
   save:v=>{v.dur=Math.round(+v.dur);put({...(s?clone(s):{id:uid('ss_'),k:'session',done:false,created:Date.now()}),...v});if(!s)toast('أُضيفت الجلسة إلى جدولك','ok')},
   remove:s&&(()=>{del(s);logDone(s.id,'',false);toast('تم حذف الجلسة')}),removeMsg:'حذف جلسة المذاكرة؟'})}
 function nextStart(list,base){let m=0;const [bh,bm]=base.split(':').map(Number);let st=bh*60+bm;list.forEach(x=>{if(x.start){const [h,mm]=x.start.split(':').map(Number);m=Math.max(m,h*60+mm+(+x.dur||0)+10)}});st=Math.max(st,m);st=Math.min(st,23*60);return pad(Math.floor(st/60))+':'+pad(st%60)}
+
+/* notes to self */
+function noteForm(n){const ts=S.tasks.slice().sort(taskSort);
+  form({title:n?'تعديل رسالتي':'رسالة لنفسي',intro:'اكتبي رسالة تشجيع، واختاري المهمة التي كتبتِها من أجلها.',
+  fields:[{n:'text',l:'رسالتك',t:'textarea',req:1,v:n?.text,ph:'مثال: أنا أستطيع، وخطوة اليوم تكفي.'},{n:'taskId',l:'المهمة',t:'select',o:[['','بدون مهمة (رسالة عامة)'],...ts.map(t=>[t.id,(t.done?'✓ ':'')+t.title+(t.date?' · '+fmtShort(t.date):'')])],v:n?n.taskId:(ts.find(t=>!t.done)?.id||''),hint:ts.length?'':'لا توجد مهام بعد، أضيفيها من قسم المهام.'}],
+  save:v=>{put({...(n?clone(n):{id:uid('nt_'),k:'note',created:Date.now()}),text:v.text.slice(0,600),taskId:v.taskId});toast(n?'تم حفظ الرسالة':'أُضيفت رسالتك','ok')},
+  remove:n&&(()=>del(n)),removeMsg:'حذف هذه الرسالة؟'})}
+
+/* custom stickers */
+async function toSticker(file){
+  if(!/^image\//.test(file.type))throw new Error('type');if(file.size>20e6)throw new Error('size');
+  const url=URL.createObjectURL(file);try{const im=new Image();im.src=url;await im.decode();
+    const k=Math.min(1,256/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.naturalWidth*k));c.height=Math.max(1,Math.round(im.naturalHeight*k));
+    c.getContext('2d').drawImage(im,0,0,c.width,c.height);let d=c.toDataURL('image/webp',.85);
+    if(!d.startsWith('data:image/webp')){d=c.toDataURL('image/png');if(d.length>160000)d=c.toDataURL('image/jpeg',.85)}return d}finally{URL.revokeObjectURL(url)}}
+function rxForm(c){form({title:c?'تعديل ملصقي':'أضيفي ملصقك وعبارتك',intro:c?`<img src="${esc(c.img)}" alt="" style="width:72px;height:72px;object-fit:contain;vertical-align:middle;margin-inline-end:10px">يمكنكِ تغيير الصورة أو العبارة.`:'اختاري صورة من جهازك، واكتبي العبارة التي تحبين أن تظهر معها.',
+  fields:[{n:'img',l:c?'صورة جديدة (اختياري)':'صورة الملصق',t:'file',req:!c,hint:'PNG أو JPG أو WebP، ويفضّل بخلفية شفافة.'},{n:'text',l:'العبارة التحفيزية',t:'textarea',req:1,v:c?.text,ph:'مثال: أنا أستطيع، وخطوة اليوم تكفي.'}],
+  save:async v=>{let img=c?.img;if(v.img){try{img=await toSticker(v.img)}catch(e){return 'تعذّر قراءة الصورة، جرّبي صورة أخرى بصيغة PNG أو JPG'}}
+    if(!okImg(img))return 'تعذّر قراءة الصورة، جرّبي صورة أخرى';
+    const n=put({...(c?clone(c):{id:uid('rx_'),k:'rx',created:Date.now()}),img,text:v.text.slice(0,300)});
+    ui.quote=POOL().findIndex(x=>x.r===n.id);toast(c?'تم حفظ التعديل':'أُضيف ملصقك وعبارتك','ok')},
+  remove:c&&(()=>{del(c);ui.quote=null}),removeMsg:'حذف هذا الملصق وعبارته؟'})}
 
 /* smart plan */
 function smartForm(){const p=S.profile||{},ex=upcomingExams(),lastEx=ex.length?ex[ex.length-1].date:'';
@@ -758,8 +840,17 @@ const A={
   toggleSes:d=>{const s=clone(byId('sessions',d.id));s.done=!s.done;put(s);const sb=subj(s.subjectId);logDone(s.id,'أكملتِ جلسة مذاكرة: '+(s.topic||(sb?sb.name:''))+' ('+pl(+s.dur||0,MINS)+')',s.done);if(s.done)praise();render()},
   wk:d=>{const n=+d.n;if(!n){const x=new Date();x.setDate(x.getDate()-x.getDay());ui.week=ymd(x)}else ui.week=addDays(ui.week,n);render()},
   smart:()=>smartForm(),
-  newQuote:()=>{let q;do q=pick(QUOTES);while(q===ui.quote&&QUOTES.length>1);ui.quote=q;const el=$('#qt');if(el)el.textContent=q},
+  newQuote:()=>newQuote(),
+  pickRx:d=>newQuote(d.r),
+  addRx:()=>rxForm(),editRx:d=>rxForm(byId('customs',d.id)),
+  delRx:async d=>{const c=byId('customs',d.id);if(c&&await ask('حذف هذا الملصق وعبارته؟')){del(c);ui.quote=null;render();toast('تم حذف الملصق')}},
   breath:()=>breath(),
+  theme:()=>setTheme(isDark()?'light':'dark'),
+  themeSide:()=>setTheme(isDark()?'light':'dark'),
+  setTheme:d=>setTheme(d.v),
+  rxOpen:()=>{ui.rxOpen=!ui.rxOpen;render()},
+  addNote:()=>noteForm(),editNote:d=>noteForm(byId('notes',d.id)),
+  delNote:async d=>{const n=byId('notes',d.id);if(n&&await ask('حذف هذه الرسالة؟')){del(n);render();toast('تم حذف الرسالة')}},
   note:()=>{const p=S.profile;form({title:'رسالتي لنفسي',fields:[{n:'note',l:'رسالتك',t:'textarea',v:p.note,ph:'مثال: أنا أستطيع، وخطوة اليوم تكفي.'}],save:v=>put({...clone(p),note:v.note})})},
   editProfile:()=>{const p=S.profile;form({title:'تعديل الملف الشخصي',fields:[{n:'name',l:'الاسم',req:1,v:p.name},{n:'grade',l:'الصف الدراسي',t:'select',o:GRADES,v:p.grade},{n:'daily',l:'وقت المذاكرة اليومي (دقائق)',t:'number',v:p.daily||90,min:15,max:600,h:1},{n:'start',l:'بداية المذاكرة المعتادة',t:'time',v:p.start||'16:00',h:1}],save:v=>{put({...clone(p),...v,daily:Math.max(15,+v.daily||90)});toast('تم حفظ التعديلات','ok')}})},
   logout:()=>logout(),
@@ -769,6 +860,27 @@ const A={
     const b=cloudBackend(cloudAvail.db,cloudAvail.id);items.forEach(it=>b.put(it));LS.del('wizan:current');toast('تم نقل بياناتك','ok');setTimeout(()=>startCloud(cloudAvail),800)}
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||!A[b.dataset.act])return;e.preventDefault();if(b.closest('#modal')&&b.dataset.act!=='more')closeModal();A[b.dataset.act]({...b.dataset},b)});
+
+/* quote + reaction swap */
+let swapping=false;
+function newQuote(want){const P=POOL(),cur=Math.min(ui.quote??dayIdx(),P.length-1),cr=P[cur].r;let i,tries=0;
+  if(want){const c=P.map((q,k)=>k).filter(k=>P[k].r===want&&k!==cur);i=c.length?c[Math.floor(Math.random()*c.length)]:cur;if(i===cur){pulseRx();return}}
+  else do{i=Math.floor(Math.random()*P.length);tries++}while((i===cur||(P[i].r===cr&&tries<20)));
+  const box=$('#qbox'),qt=$('#qt'),img=$('#rx');if(!box||!qt||!img||swapping)return;swapping=true;ui.quote=i;
+  const {t,r,src,fr}=P[i],pre=new Image();pre.src=src;const ready=(pre.decode?pre.decode():Promise.resolve()).catch(()=>{});
+  box.classList.remove('in');box.classList.add('out');
+  Promise.all([ready,new Promise(z=>setTimeout(z,230))]).then(()=>{qt.textContent=t;img.src=pre.src;img.className=fr?'fr':'';box.classList.remove('out');void box.offsetWidth;box.classList.add('in');markRx(r);swapping=false})}
+function markRx(r){document.querySelectorAll('.rxs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===r))}
+function pulseRx(){const b=$('#qbox');if(!b)return;b.classList.remove('in');void b.offsetWidth;b.classList.add('in')}
+
+/* theme */
+const root=document.documentElement;let viewerTheme=root.getAttribute('data-theme'),lastSet=viewerTheme,myTheme=LS.get('wizan:theme','auto');
+if(!['auto','light','dark'].includes(myTheme))myTheme='auto';
+function applyTheme(){const v=myTheme==='auto'?viewerTheme:myTheme;lastSet=v||null;if(v)root.setAttribute('data-theme',v);else root.removeAttribute('data-theme');document.querySelectorAll('[data-act=theme]').forEach(b=>{b.innerHTML=ic(isDark()?'sun':'moon');b.setAttribute('aria-label',isDark()?'الوضع النهاري':'الوضع الليلي')})}
+const isDark=()=>{const t=root.getAttribute('data-theme');return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
+new MutationObserver(()=>{const v=root.getAttribute('data-theme');if(v===lastSet)return;viewerTheme=v;if(myTheme!=='auto')applyTheme();else{lastSet=v;applyTheme()}}).observe(root,{attributes:true,attributeFilter:['data-theme']});
+function setTheme(v){myTheme=v;LS.set('wizan:theme',v);if(S.profile&&backend&&S.profile.theme!==v)put({...clone(S.profile),theme:v});applyTheme();if(route==='account')render()}
+applyTheme();
 
 /* breathing */
 let bt=null;
